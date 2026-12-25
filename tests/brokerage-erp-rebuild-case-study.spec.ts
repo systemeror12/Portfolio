@@ -2,7 +2,7 @@ import { expect, test, type Page } from "@playwright/test";
 
 const path = "/work/brokerage-erp-rebuild";
 const standing =
-  "A cutover rehearsal on a sample of deals reconciled to zero differences against Odoo 10. The Odoo 18 system is not yet live.";
+  "A full-volume rehearsal passed every reconciliation check against Odoo 10, with known exceptions listed and set aside for Finance. The Odoo 18 system is on a test site and not yet live.";
 
 // Opens the phone menu when the header's links sit behind it.
 async function openMenu(page: Page) {
@@ -76,8 +76,8 @@ test("it tells the rebuild's story in its sections", async ({ page }) => {
   await expect(main.locator(".contribution p")).toContainText("didn't build every module");
   await expect(main.locator(".decisions li strong")).toHaveText([
     "Fail-Closed Cutover:",
-    "Report Parity:",
-    "Accounting correctness from QA:",
+    "Shared Report Design:",
+    "Accounting correctness:",
     "Delivery environment:",
   ]);
   await expect(main.locator(".live-system p")).toContainText("Trial Balance Excel export");

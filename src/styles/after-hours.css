@@ -46,13 +46,13 @@
   margin: 0;
   color: var(--text-muted);
 }
-/* Lingkod HR on the left with the tools under it, and the fork spanning both */
+/* my own projects on the left, the fork on the right with the tools under it */
 .after-pieces {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr);
   grid-template-areas:
     "lingkod desktop"
-    "tools desktop";
+    "campus tools";
   column-gap: 28px;
   row-gap: 44px;
   align-items: start;
@@ -107,6 +107,9 @@
 }
 .after-lingkod {
   grid-area: lingkod;
+}
+.after-campus {
+  grid-area: campus;
 }
 .after-desktop {
   grid-area: desktop;
@@ -208,7 +211,7 @@
   margin: 0;
   font-size: 16px;
 }
-/* the three forks, then the Previous Desktop with its credit under it */
+/* the fork, then the Previous Desktop */
 .after-repos {
   display: flex;
   flex-wrap: wrap;
@@ -221,16 +224,6 @@
   margin-top: 26px;
   padding-top: 18px;
   border-top: 1px solid var(--hair);
-}
-.after-piece .after-credit {
-  margin-top: 8px;
-  font-size: 15px;
-  color: var(--mist);
-}
-.after-credit code {
-  font: inherit;
-  color: var(--silver);
-  overflow-wrap: anywhere;
 }
 .after-link,
 .after-tool a {
@@ -298,6 +291,7 @@
     grid-template-columns: minmax(0, 1fr);
     grid-template-areas:
       "lingkod"
+      "campus"
       "desktop"
       "tools";
     padding-top: 84px;

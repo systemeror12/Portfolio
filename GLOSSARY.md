@@ -65,15 +65,11 @@ A complete Odoo extension modeled on native payment-provider modules, adapted to
 _Avoid_: Payment API script, configured checkout option
 
 **Payment Webhook**:
-The server-to-server notification through which the Regional Payment Provider reported a transaction's final status to the Payment Provider Module.
+The server-to-server notification through which the Regional Payment Provider reports a transaction's status to the Payment Provider Module. It is matched to an Odoo transaction by reference.
 _Avoid_: Browser redirect, payment polling
 
-**Verified Payment Webhook**:
-A Payment Webhook whose provider signature or HMAC has been validated using the configured shared secret before its transaction status is accepted.
-_Avoid_: Trusted callback, unauthenticated notification
-
 **Idempotent Payment Update**:
-A transaction-state update that matches the provider reference to an existing Odoo transaction and safely ignores repeated Payment Webhooks without duplicating payment or fulfillment.
+A transaction-state update that matches the provider reference to an existing Odoo transaction and relies on Odoo's own payment states to ignore repeated Payment Webhooks, without duplicating payment or fulfillment.
 _Avoid_: Duplicate callback handling, repeated payment processing
 
 **Payment Outcome**:
@@ -81,7 +77,7 @@ The pending, successful, failed, or cancelled provider result mapped into the co
 _Avoid_: Boolean payment status, generic API response
 
 **Integration Outcome**:
-Customers could pay through the client's required Regional Payment Provider directly within Odoo e-commerce and e-learning checkout, with authenticated and duplicate-safe transaction updates.
+Customers could pay through the client's required Regional Payment Provider directly within Odoo e-commerce and e-learning checkout, with duplicate-safe transaction updates.
 _Avoid_: Increased conversions, faster payments
 
 **Excluded Project**:
@@ -121,43 +117,39 @@ The undisclosed number of companies and employees served by the Multi-Company HR
 _Avoid_: Approximate company count, approximate employee count
 
 **Case Study Contribution**:
-Jerome designed and implemented most core HR workflows—including Attendance, Recruitment, and Payroll—and the dashboard within a broader client implementation delivered with a cross-functional team.
-_Avoid_: Solely built the entire HRIS, merely assisted the team
+In the Lead Case Study, Jerome built most of the payroll work and the approval dashboard, a large share of Attendance, and part of Recruitment, as the largest contributor on a cross-functional team. Teammates led Recruitment and Leave.
+_Avoid_: Solely built the entire HRIS, most core HR workflows, merely assisted the team
 
 **Public Sector HRIS Case Study**:
-The fourth piece of Project Evidence: the Government Water District HRIS, led by attendance integrity and supported by self-service HR workflows. Distinct from the Multi-Company HRIS Lead Case Study.
-_Avoid_: Featured project, government client system
+The fourth piece of Project Evidence: the Government Water District HRIS, led by attendance integrity and supported by self-service HR workflows. It is live at the client. Jerome wrote most of the attendance, overtime, and Biometric Import code on a five-developer project, from June to October 2026. Distinct from the Multi-Company HRIS Lead Case Study.
+_Avoid_: Featured project, government client system, largest contributor
 
 **Government Water District**:
 The anonymized public sector client name. The real name and its abbreviation stay confidential.
 _Avoid_: The district's real name, real client identity
 
 **Authoritative Punch Record**:
-The single daily punch record per employee that reports, overtime, leave, and pass slips are read from, replacing separate legacy attendance layers.
+The single daily punch record per employee that reports, overtime, and pass slips are read from, replacing overlapping attendance layers.
 _Avoid_: Raw biometric log, attendance summary sheet
 
 **Attendance Correction**:
-An approved, evidence-backed fix to a wrong or missing punch. Voiding restores previous effective values; corrections never recalculate overtime on their own.
-_Avoid_: Manual punch edit, overtime recalculation
+A fix to a wrong or missing punch, with a written reason and a manager's approval. Approval stops if the punch changed after submission, and an approved correction is final. Approving one refreshes the actual hours on approved overtime.
+_Avoid_: Manual punch edit, voidable correction, evidence attachment
 
 **Biometric Import**:
 The workbook import that moves device punches into the attendance engine through a dedicated adapter module, including overnight shifts crossing midnight.
 _Avoid_: Manual punch encoding, device sync
-
-**Personnel Action Form**:
-The module for personnel movements, with salary matrix and step selection computing the new wage automatically.
-_Avoid_: Salary change ticket, promotion form
 
 **Leave Monetization**:
 The self-service request converting accrued leave credits to cash through an approval workflow.
 _Avoid_: Leave cash-out, automatic payout
 
 **My Dashboard**:
-The HR-only dashboard view with a department breakdown widget, rewritten from AbstractModels to controllers with parallel KPI and chart loading.
-_Avoid_: Employee dashboard, AbstractModels report
+The employee's own dashboard view. The HR Dashboard is the separate HR-only view, which Jerome rewrote from AbstractModels to controllers with parallel KPI and chart loading.
+_Avoid_: HR Dashboard, AbstractModels report
 
 **Unified ISO Workflow**:
-The shared workflow states that five ISO Management models (context, risk, EIA, HIRAC, OTP) were migrated onto, replacing per-model state machines with one auditable lifecycle plus regression tests.
+The shared workflow states that five ISO Management models (context, risk, EIA, HIRAC, OTP) were migrated onto, replacing per-model state machines with one auditable lifecycle.
 _Avoid_: ISO compliance certification, generic task status
 
 **Government Recruitment Workflow**:
@@ -173,16 +165,20 @@ The anonymized client of the Brokerage ERP Rebuild. Its real name, its banks, an
 _Avoid_: The client's real name, bank names, counterparty names
 
 **Brokerage ERP Rebuild**:
-One piece of in-progress Project Evidence covering two systems: Jerome keeps the Financial Brokerage's live Odoo 10 ERP correct as its Project Maintainer while rebuilding it on Odoo 18 Community with two other developers. The Odoo 18 system is not yet live. Jerome's contribution is the work Jerome committed and merged: Fail-Closed Cutover, Report Parity, accounting correctness from QA tickets, and the delivery environment, plus fixes to the live Odoo 10 system.
+One piece of in-progress Project Evidence covering two systems: Jerome keeps the Financial Brokerage's live Odoo 10 ERP correct as its Project Maintainer while rebuilding it on Odoo 18 Community with two other developers. The Odoo 18 system is not yet live. Jerome's contribution is the work Jerome committed and merged: Fail-Closed Cutover, the Shared Report Design, accounting correctness, and the delivery environment, plus fixes to the live Odoo 10 system.
 _Avoid_: The client's or repositories' real names, Odoo 18 migration only, completed migration, built every module
 
 **Fail-Closed Cutover**:
-The Brokerage ERP Rebuild's migration from Odoo 10 to Odoo 18: data is extracted, transformed, loaded, and verified, and cutover stops whenever a check cannot run or the verifier finds a difference. Before go-live its result may be stated only as "a cutover rehearsal on a sample of deals reconciled to zero differences against Odoo 10", never with the deal count.
-_Avoid_: Completed migration, data migrated, deal count, best-effort import
+The Brokerage ERP Rebuild's migration from Odoo 10 to Odoo 18: data is extracted, transformed, loaded, and verified, and cutover stops whenever a check cannot run, the verifier finds a difference, or a record is skipped without approval. Before go-live its result may be stated only as "a full-volume rehearsal passed every reconciliation check against Odoo 10, with known exceptions listed and set aside for Finance", never with a deal, record, or exception count, and never without the exceptions.
+_Avoid_: Completed migration, data migrated, deal count, best-effort import, zero differences without the exceptions
 
 **Report Parity**:
-Odoo 18 reports and printed documents that reproduce the Financial Brokerage's Odoo 10 formats, checked by comparing their content rather than their layout.
-_Avoid_: Report redesign, pixel-identical reports
+Odoo 18 invoices and vouchers that still follow the Financial Brokerage's Odoo 10 prints. The books, ledgers, and financial statements no longer do: they moved to the Shared Report Design.
+_Avoid_: Report redesign, pixel-identical reports, every report in the Odoo 10 format
+
+**Shared Report Design**:
+The one layout the Brokerage ERP Rebuild's books, ledgers, aged balances, and financial statements share, with PDF and Excel reading the same data.
+_Avoid_: Report Parity, Odoo 10 formats
 
 **Training Registration Platform**:
 An in-development Odoo 16 platform through which a Training Organization's participants register for trainings, take pre-tests and evaluations, and pay at checkout. Jerome is its main developer. It is not an HRIS and not yet in production.
@@ -200,13 +196,21 @@ _Avoid_: Free-text attendee form, guest checkout
 The anonymized client of the Training Registration Platform, kept generic: neither its real name nor its industry is stated.
 _Avoid_: The client's real name or industry
 
+**Government Registry Reader**:
+In-progress Project Evidence covering two offline tools, built by Jerome alone, that turn a government office's scanned records into data its staff can check. One lines up the form and reads typed fields without an AI model; the other runs a vision model on a local machine. Neither is in use. No accuracy figure is published, because too few pages have an answer key. The office, its place, and the kind of records stay confidential.
+_Avoid_: OCR accuracy, deployed system, the office's real name, the kind of registry, the repositories' real names
+
+**Also Built**:
+The homepage section, between the Work section and In Progress, for client systems without a case study: Memorial Park Receivables, the E-Learning Platform, and the School Canteen Till. Each names Jerome's part. None is proven live, so none says it is.
+_Avoid_: Case study, delivered systems, the clients' real names
+
 **Upstream Work**:
 Code and behavior inherited from the original source of a fork, rather than authored by Jerome.
 _Avoid_: My work, project contribution
 
 **Featured Personal System**:
-Caelestia-Xenrya, Jerome's current daily desktop: three actively maintained forks of the Caelestia dotfiles (`caelestia-xenrya`), CLI (`caelestia-cli-xenrya`), and shell (`caelestia-shell-xenrya`), presented as one system and separately from the professional and R&D case studies. Its public presentation must distinguish Upstream Work from Jerome's own contributions.
-_Avoid_: Original Caelestia project, three separate projects, professional case study, repository showcase
+Caelestia-Xenrya, Jerome's current daily desktop: an actively maintained fork of the Caelestia shell (`caelestia-shell-xenrya`), presented separately from the professional and R&D case studies. Jerome's own work is per-workspace wallpapers and an isolated test session. The dotfiles and CLI are Upstream Work, and so are the animated wallpapers since upstream shipped its own. Its public presentation must distinguish Upstream Work from Jerome's own contributions.
+_Avoid_: Original Caelestia project, three maintained forks, professional case study, repository showcase
 
 **Previous Desktop**:
 The `dots-hyprland-xenrya` fork, Jerome's former daily desktop. It is no longer maintained or used daily, but its Personal System Contribution and the Upstream Contribution stay credited.
@@ -221,23 +225,35 @@ Jerome's own work on a desktop fork, grouped into themes rather than presented a
 _Avoid_: Fork activity, repository changes
 
 **Upstream Contribution**:
-Jerome's original per-workspace wallpaper feature contribution to `yurihikari/ml4w-lightcrimson-dotfiles`, later reworked and merged by the upstream maintainer with explicit public credit to `@systemeror12` as the original feature author.
+Jerome's own change to someone else's open source project, accepted by its maintainer. There are two: the Live2D clipping-mask fix merged into `moeru-ai/airi` (#3641), and the per-workspace wallpaper feature for `yurihikari/ml4w-lightcrimson-dotfiles`, reworked and merged by its maintainer with public credit to `@systemeror12` as the original author.
 _Avoid_: Maintained the upstream project, authored the maintainer's rework, unmerged contribution
+
+**Contribution in Review**:
+A pull request Jerome opened upstream that no maintainer has accepted yet. It is always shown apart from Upstream Contributions, with the month its status was checked. A merge into Jerome's own fork does not change that.
+_Avoid_: Merged, accepted, Upstream Contribution
 
 **Tool I Use**:
 An upstream application that is part of Jerome's active workflow but is not Project Evidence unless Jerome makes a demonstrable contribution. T3 Code, Claude Code, Codex, OpenCode, and Hermes Agent belong in this category and should link to their upstream projects.
 _Avoid_: Active tech stack, my project, contributed fork
 
 **Lingkod HR**:
-Jerome's personal project currently in development in a private repository, with public Project Evidence limited to a high-level project description and its verified technology stack.
-_Avoid_: Public source project, delivered client system, detailed technical case study
+Jerome's personal HR information system for Philippine government agencies, in development in a public repository. Positions, personnel records, recruitment, attendance, leave, and overtime are built; payroll is in progress; performance management, separation, and AI features are not built. It has no users.
+_Avoid_: Delivered client system, open source project, legally compliant payroll, AI-enabled
+
+**Campus Attendance**:
+Jerome's from-scratch rewrite, in a public repository, of a face recognition attendance system Jerome helped build with a college team. The original was a college project. The rewrite is in QA testing and has no users. Its latency benchmark used synthetic frames, so it says nothing about recognition accuracy.
+_Avoid_: Sole author of the original, recognition accuracy, deployed system
 
 **After Hours**:
-The homepage section for Jerome's personal Project Evidence (Lingkod HR, then the Featured Personal System) and Tools I Use, kept visibly separate from each other.
+The homepage section for Jerome's personal Project Evidence (Lingkod HR, Campus Attendance, then the Featured Personal System) and Tools I Use, kept visibly separate from each other.
 _Avoid_: Personal Projects, professional case studies
 
+**In the Open**:
+The homepage section, between In Progress and After Hours, for Upstream Contributions and, apart from them, Contributions in Review.
+_Avoid_: Open source projects I maintain, After Hours
+
 **In Progress**:
-The homepage section, between the Work section and After Hours, for professional Project Evidence that is not yet live: the Brokerage ERP Rebuild first, then the Training Registration Platform. Each piece states what Jerome owns and the line it holds instead of a Verified Result.
+The homepage section, between Also Built and In the Open, for professional Project Evidence that is not yet live: the Brokerage ERP Rebuild first, then the Training Registration Platform, then the Government Registry Reader. Each piece states what Jerome owns and the line it holds instead of a Verified Result.
 _Avoid_: Case study, delivered systems, Work section pane
 
 **Resume**:

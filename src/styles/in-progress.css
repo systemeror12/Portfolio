@@ -24,7 +24,7 @@
   margin: 0;
   color: var(--text-muted);
 }
-/* the rebuild on the left, the platform on the right */
+/* two to a row; a last card left alone takes the whole row */
 .progress-pieces {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
@@ -114,6 +114,18 @@
 }
 .progress-link:hover {
   color: var(--silver);
+}
+@media (min-width: 901px) {
+  .progress-piece:last-child:nth-child(odd) {
+    grid-column: 1 / -1;
+  }
+  .progress-piece:last-child:nth-child(odd) .progress-facts {
+    display: grid;
+    grid-template-rows: auto 1fr;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 2fr) minmax(0, 2fr);
+    grid-auto-flow: column;
+    column-gap: 36px;
+  }
 }
 @media (max-width: 900px) {
   .progress-heading {

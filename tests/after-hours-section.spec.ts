@@ -20,8 +20,6 @@ const plaques = [
 ] as const;
 const tools = plaques.flatMap((plaque) => plaque.tools);
 const repositories = [
-  ["Open the Caelestia-Xenrya dotfiles", "Dotfiles on GitHub", "https://github.com/systemeror12/caelestia-xenrya"],
-  ["Open the Caelestia-Xenrya CLI", "CLI on GitHub", "https://github.com/systemeror12/caelestia-cli-xenrya"],
   ["Open the Caelestia-Xenrya shell", "Shell on GitHub", "https://github.com/systemeror12/caelestia-shell-xenrya"],
 ] as const;
 
@@ -36,6 +34,7 @@ async function boxes(page: Page) {
   await expect(section.locator(".after-pieces")).toHaveCSS("transform", "none");
   return {
     lingkod: (await section.getByRole("article", { name: "Lingkod HR" }).boundingBox())!,
+    campus: (await section.getByRole("article", { name: "Campus Attendance" }).boundingBox())!,
     desktop: (await section.getByRole("article", { name: "Caelestia-Xenrya" }).boundingBox())!,
     tools: (await section.getByRole("region", { name: "Tools I Use" }).boundingBox())!,
   };
@@ -74,7 +73,7 @@ test("After hours replaces Personal Projects and the separate Tools I Use region
     "after",
   );
   await expect(after(page).locator(".after-heading p")).toHaveText(
-    "What I build when nobody's asked me to. One is still taking shape. The other is the desktop I'm typing this on.",
+    "What I build when nobody's asked me to. One is still taking shape, one is in testing, and one is the desktop I'm typing this on.",
   );
   await expect(page.locator("#personal-projects")).toHaveCount(0);
   await expect(page.locator('a[href="/#personal-projects"]')).toHaveCount(0);
@@ -87,7 +86,7 @@ test("After hours replaces Personal Projects and the separate Tools I Use region
   const order = await after(page)
     .locator("article h3, .after-tools h3")
     .allTextContents();
-  expect(order).toEqual(["Lingkod HR", "Caelestia-Xenrya", "Tools I use"]);
+  expect(order).toEqual(["Lingkod HR", "Campus Attendance", "Caelestia-Xenrya", "Tools I use"]);
 });
 
 test("the panels carry the settled copy, the forks, and the Previous Desktop", async ({ page }) => {
@@ -95,15 +94,49 @@ test("the panels carry the settled copy, the forks, and the Previous Desktop", a
   const lingkod = page.getByRole("article", { name: "Lingkod HR" });
   const desktop = page.getByRole("article", { name: "Caelestia-Xenrya" });
 
-  await expect(lingkod.locator(".after-status")).toHaveText("In development, private repository");
+  const campus = page.getByRole("article", { name: "Campus Attendance" });
+
   await expect(lingkod.getByRole("list", { name: "Tech stack" }).getByRole("listitem")).toHaveText([
+    "TypeScript",
     "Next.js",
     "React",
     "NestJS",
     "PostgreSQL",
     "Prisma",
     "Docker",
+    "Playwright",
   ]);
+  await expect(campus.getByRole("list", { name: "Tech stack" }).getByRole("listitem")).toHaveText([
+    "Rust",
+    "React",
+    "TypeScript",
+    "PostgreSQL",
+    "pgvector",
+    "ONNX Runtime",
+    "Docker",
+  ]);
+  // Lingkod HR isn't finished, and says what isn't built.
+  await expect(lingkod).toContainText("Payroll is still in progress");
+  for (const [project, status, name, href] of [
+    [
+      lingkod,
+      "In development, public repository",
+      "Open the Lingkod HR repository",
+      "https://github.com/systemeror12/lingkod-hr",
+    ],
+    [
+      campus,
+      "In QA testing, public repository",
+      "Open the Campus Attendance repository",
+      "https://github.com/systemeror12/face-recog",
+    ],
+  ] as const) {
+    await expect(project.locator(".after-status")).toHaveText(status);
+    const link = project.getByRole("link", { name });
+    await expect(link).toHaveAttribute("href", href);
+    await expect(link).toHaveAttribute("target", "_blank");
+    await expect(link).toHaveAttribute("rel", "noreferrer");
+  }
   await expect(desktop).toHaveClass(/\bafter-desktop\b/);
   await expect(desktop.locator(".after-status")).toHaveText("Actively maintained fork");
   await expect(desktop.locator("h3 + p")).toHaveText(
@@ -112,7 +145,7 @@ test("the panels carry the settled copy, the forks, and the Previous Desktop", a
   await expect(desktop.getByRole("heading", { level: 4 })).toHaveText(["From upstream", "Mine"]);
   await expect(desktop.locator(".after-voice p")).toHaveText([
     "The dotfiles, CLI, and shell, and their design. They aren't mine.",
-    "Animated wallpapers across the shell and CLI, settings that stay put, and a safe preview for testing changes.",
+    "A wallpaper for each workspace, on the desktop, lock screen, and launcher, and an isolated session for testing changes safely.",
   ]);
 
   // An iron ring marks what came with the fork, a pink crystal my own work.
@@ -136,20 +169,9 @@ test("the panels carry the settled copy, the forks, and the Previous Desktop", a
   await expect(desktop.getByRole("link", { name: "Read about the fork" })).toHaveCount(0);
   await expect(page.locator('a[href="/systems/caelestia"]')).toHaveCount(0);
 
-  await expect(desktop.locator(".after-credit")).toHaveText(
-    "Upstream contribution: my per-workspace wallpaper feature was reworked and merged into ml4w-lightcrimson-dotfiles, crediting @systemeror12 as its original author.",
-  );
-  await expect(desktop.locator(".after-credit code")).toHaveText([
-    "ml4w-lightcrimson-dotfiles",
-    "@systemeror12",
-  ]);
   const previous = desktop.getByRole("link", { name: "Previously: dots-hyprland" });
   await expect(previous).toHaveAttribute("href", "/systems/dots-hyprland");
   expect(await previous.getAttribute("target")).toBeNull();
-  // The credit sits under the Previous Desktop link.
-  const link = (await previous.boundingBox())!;
-  const credit = (await desktop.locator(".after-credit").boundingBox())!;
-  expect(credit.y).toBeGreaterThanOrEqual(link.y + link.height);
   await previous.click();
   await expect(page).toHaveURL("/systems/dots-hyprland");
 });
@@ -225,20 +247,23 @@ for (const width of [390, 1024, 1440]) {
     });
 
     test("the panels sit in their settled places", async ({ page }) => {
-      const { lingkod, desktop, tools } = await boxes(page);
+      const { lingkod, campus, desktop, tools } = await boxes(page);
 
       if (width > 900) {
-        // Lingkod HR on the left with the tools under it; the fork on the right beside both.
+        // My own projects on the left; the fork on the right with the tools under it.
         expect(desktop.x).toBeGreaterThan(lingkod.x + lingkod.width);
         expect(Math.abs(desktop.y - lingkod.y)).toBeLessThan(1);
-        expect(tools.x).toBeCloseTo(lingkod.x, 0);
-        expect(tools.width).toBeCloseTo(lingkod.width, 0);
-        expect(tools.y).toBeGreaterThan(lingkod.y + lingkod.height);
-        expect(desktop.x).toBeGreaterThan(tools.x + tools.width);
+        expect(campus.x).toBeCloseTo(lingkod.x, 0);
+        expect(campus.width).toBeCloseTo(lingkod.width, 0);
+        expect(campus.y).toBeGreaterThan(lingkod.y + lingkod.height);
+        expect(tools.x).toBeCloseTo(desktop.x, 0);
+        expect(tools.width).toBeCloseTo(desktop.width, 0);
+        expect(tools.y).toBeGreaterThan(desktop.y + desktop.height);
       } else {
-        // One column: Lingkod HR, the fork, then the tools.
-        for (const box of [desktop, tools]) expect(box.x).toBeCloseTo(lingkod.x, 0);
-        expect(desktop.y).toBeGreaterThan(lingkod.y + lingkod.height);
+        // One column: my own projects, the fork, then the tools.
+        for (const box of [campus, desktop, tools]) expect(box.x).toBeCloseTo(lingkod.x, 0);
+        expect(campus.y).toBeGreaterThan(lingkod.y + lingkod.height);
+        expect(desktop.y).toBeGreaterThan(campus.y + campus.height);
         expect(tools.y).toBeGreaterThan(desktop.y + desktop.height);
       }
     });
@@ -256,9 +281,9 @@ for (const width of [390, 1024, 1440]) {
         expect(second.x).toBeGreaterThan(first.x + first.width);
         expect(Math.abs(second.y - first.y)).toBeLessThan(1);
       }
-      // 1024px gives the narrow column, 1440px the wide one.
-      if (width === 1024) expect(column.width).toBeLessThan(440);
-      if (width === 1440) expect(column.width).toBeGreaterThan(440);
+      // Phones give the narrow column, wider screens the wide one.
+      if (width === 390) expect(column.width).toBeLessThan(440);
+      else expect(column.width).toBeGreaterThan(440);
     });
 
     test("From upstream and Mine stack only on phones", async ({ page }) => {
@@ -279,8 +304,8 @@ for (const width of [390, 1024, 1440]) {
     test("status text meets 4.5:1 on the panels and nothing overflows", async ({ page }) => {
       await boxes(page);
       const contrasts = await statusContrasts(page);
-      // Two panels, two gradient stops each.
-      expect(contrasts).toHaveLength(4);
+      // Three panels, two gradient stops each.
+      expect(contrasts).toHaveLength(6);
       for (const ratio of contrasts) expect(ratio).toBeGreaterThanOrEqual(4.5);
 
       expect(

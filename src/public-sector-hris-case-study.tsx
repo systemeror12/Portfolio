@@ -6,44 +6,44 @@ import "./styles/case-study.css";
 const publicSectorCaseStudy = {
   title: "Government Water District HRIS",
   summary:
-    "A public sector HRIS delivered for the Government Water District, led by attendance integrity and supported by self-service HR workflows for personnel movements and leave.",
+    "A public sector HRIS, live at the Government Water District, led by attendance integrity and supported by self-service HR workflows.",
   focus: "Attendance integrity",
   evidenceBoundary: "Anonymized public sector client; sanitized reconstruction",
   problem: {
     label: "Problem and constraints",
     title: "Make every punch defensible before anything reads it.",
     description:
-      "A water district runs on attendance: reports, overtime, leave, and pass slips all depended on device punches nobody could fully trust. Separate legacy attendance layers disagreed with each other, and fixing a wrong punch had no auditable path. Overtime and payroll could only be trusted if a single Authoritative Punch Record sat underneath them, with every Attendance Correction approved and evidence-backed.",
+      "A water district runs on attendance: reports, overtime, leave, and pass slips all depended on device punches nobody could fully trust. Separate legacy attendance layers disagreed with each other, and fixing a wrong punch had no auditable path. Overtime could only be trusted if a single Authoritative Punch Record sat underneath it, with a reason and an approval behind every Attendance Correction.",
   },
   contribution: {
     label: "Case Study Contribution",
     title:
-      "Attendance engine and self-service HR workflows in a five-person delivery.",
+      "Attendance engine and self-service HR workflows on a five-developer project.",
     description:
-      "Jerome built the attendance engine, overtime requests, Biometric Import, the Personnel Action Form, and Leave Monetization outright, and extended My Dashboard and recruitment: the Government Recruitment Workflow restructured the PDS and separated the Plantilla and Job Order appointment tracks, with DTR PDF reporting alongside. He was the largest contributor on a five-person delivery team over roughly three months.",
+      "Jerome wrote most of the attendance, overtime, and Biometric Import code on a five-developer project, from June to October 2026. That work also covered most of Leave Monetization, a rewrite of the HR dashboard, and much of the Government Recruitment Workflow, which restructured the PDS and separated the Plantilla and Job Order appointment tracks, with DTR PDF reporting alongside.",
   },
   decisions: {
     label: "Engineering decisions",
-    title: "One evaluation path, one workflow lifecycle, one honest dashboard.",
+    title: "One punch record, one workflow lifecycle, rules on the server.",
     items: [
-      "Resolve every employee-day through a single Attendance Day evaluation path, so reports, overtime, leave, and pass slips read from one Authoritative Punch Record instead of competing legacy layers.",
-      "Migrate five ISO Management models (context, risk, EIA, HIRAC, OTP) onto the Unified ISO Workflow, replacing per-model state machines with one auditable lifecycle covered by regression tests.",
-      "Rewrite My Dashboard from AbstractModels to controllers with parallel KPI and chart loading, adding a department breakdown widget.",
+      "Keep one Authoritative Punch Record per employee and day. It replaced overlapping attendance layers and removed about 5,500 lines, including layers Jerome had built weeks earlier.",
+      "Migrate five ISO Management models (context, risk, EIA, HIRAC, OTP) onto the Unified ISO Workflow, replacing per-model state machines with one auditable lifecycle.",
+      "Enforce access on the server, not only in the menus: employees see their own records, and managers see their direct reports.",
     ],
   },
   validation: {
     label: "Validation",
     title: "Verify behavior the way the operation will use it.",
     description:
-      "Playwright UI scenario coverage exercised the delivered attendance and self-service flows, and migration scripts were verified as the five ISO Management models moved onto the Unified ISO Workflow.",
+      "A Playwright suite walks the attendance and self-service flows through the real screens, following the client's acceptance scripts.",
   },
   outcome: {
     label: "Outcome",
     title: "Attendance the district can audit, HR work employees can start themselves.",
     description:
-      "The delivered system resolves each Attendance Day into one Authoritative Punch Record, supports overnight operator shifts crossing midnight through Biometric Import, and keeps Attendance Corrections auditable and voidable with approval gating, never recalculating overtime on their own. Overtime is derived from validated attendance, and employees file Personnel Action Form and Leave Monetization requests through approval routing.",
+      "The system keeps one Authoritative Punch Record per employee and day, and Biometric Import handles overnight operator shifts that cross midnight. An Attendance Correction needs a reason and a manager's approval, stops if the punch changed in the meantime, and is final once approved. Overtime is checked against that record, and employees file Leave Monetization requests through approval routing. The system is live.",
   },
-  technologies: ["Odoo", "Python", "PostgreSQL", "JavaScript"],
+  technologies: ["Odoo", "Python", "PostgreSQL", "JavaScript", "Playwright"],
 };
 
 function NarrativeSection({
@@ -76,7 +76,7 @@ function AttendanceFlow() {
         <p>
           Device punches enter through Biometric Import, pass approval-gated
           Attendance Correction, and resolve into the Authoritative Punch
-          Record that reports, overtime, leave, and pass slips read from.
+          Record that reports, overtime, and pass slips read from.
         </p>
       </figcaption>
       <div className="flow-lane">
@@ -89,7 +89,7 @@ function AttendanceFlow() {
         <div>
           <small>Approval gate</small>
           <strong>Attendance Correction</strong>
-          <p>Evidence-backed; voiding restores prior values.</p>
+          <p>Needs a reason and approval; final once approved.</p>
         </div>
         <ArrowRight />
         <div>
@@ -101,7 +101,7 @@ function AttendanceFlow() {
         <div>
           <small>Consumers</small>
           <strong>Reports and requests</strong>
-          <p>Reports, overtime, leave, and pass slips.</p>
+          <p>Reports, overtime, and pass slips.</p>
         </div>
       </div>
       <div className="flow-note">

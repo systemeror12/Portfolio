@@ -21,7 +21,7 @@ const leadCaseStudy = {
     title:
       "Core workflow design and implementation within a cross-functional delivery.",
     description:
-      "Jerome designed and implemented most core HR workflows—including Attendance, Recruitment, and Payroll—and the dashboard within a broader client implementation delivered with a cross-functional team.",
+      "Jerome built most of the payroll work and the approval dashboard, a large share of Attendance, and part of Recruitment. He was the largest contributor on a cross-functional team, where teammates led Recruitment and Leave.",
   },
   decisions: {
     label: "Engineering decisions",

@@ -123,7 +123,7 @@ test("a Hiring Manager can inspect the anonymized Integration Case Study", async
     page.getByRole("figure", { name: /reconstructed payment flow/i }),
   ).toBeVisible();
   await expect(
-    page.getByText("Verified Payment Webhook", { exact: true }),
+    page.getByText("Payment Webhook", { exact: true }),
   ).toBeVisible();
   await expect(
     page.getByText("Idempotent Payment Update", { exact: true }),
@@ -160,17 +160,17 @@ test("the Integration Case Study opens directly with complete evidence", async (
   ).toBeVisible();
   await expect(
     page.getByRole("heading", {
-      name: /treat the webhook as an untrusted repeated message/i,
+      name: /expect the webhook to arrive more than once/i,
     }),
   ).toBeVisible();
   await expect(
     page.getByRole("heading", {
-      name: /a payment result is only accepted after verification/i,
+      name: /only a known status on a known order counts/i,
     }),
   ).toBeVisible();
   await expect(
     page.getByRole("heading", {
-      name: /required checkout with authenticated, duplicate-safe updates/i,
+      name: /the required checkout, with duplicate-safe updates/i,
     }),
   ).toBeVisible();
   await expect(page.locator(".technologies").getByText("Odoo", { exact: true })).toBeVisible();

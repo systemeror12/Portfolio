@@ -32,8 +32,9 @@ test("a Hiring Manager can reach the Previous Desktop from After hours", async (
     page.getByRole("heading", { name: "After hours." }),
   ).toBeVisible();
   await expect(page.getByRole("heading", { name: "Lingkod HR" })).toBeVisible();
+  const lingkod = page.getByRole("article", { name: "Lingkod HR" });
   await expect(
-    page.getByText("In development, private repository", { exact: true }),
+    lingkod.getByText("In development, public repository", { exact: true }),
   ).toBeVisible();
   for (const technology of [
     "Next.js",
@@ -43,7 +44,7 @@ test("a Hiring Manager can reach the Previous Desktop from After hours", async (
     "Prisma",
     "Docker",
   ]) {
-    await expect(page.getByText(technology, { exact: true })).toBeVisible();
+    await expect(lingkod.getByText(technology, { exact: true })).toBeVisible();
   }
   await expect(page.getByRole("heading", { name: "Caelestia-Xenrya" })).toBeVisible();
   await expect(page.getByRole("link", { name: "Read about the fork" })).toHaveCount(0);

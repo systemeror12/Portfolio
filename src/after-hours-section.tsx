@@ -6,7 +6,7 @@ import { useReveal } from "./reveal";
 import { dotsHyprlandCaseStudyPath } from "./routes";
 import { StaffDivider } from "./staff-divider";
 
-const { lingkod, desktop, tools } = afterHours;
+const { lingkod, campus, desktop, tools } = afterHours;
 
 function Spark() {
   return (
@@ -16,26 +16,45 @@ function Spark() {
   );
 }
 
-function LingkodHr() {
+// A project of my own, still being built in a public repository.
+function OwnProject({
+  project,
+  id,
+  className,
+}: {
+  project: typeof lingkod;
+  id: string;
+  className: string;
+}) {
   return (
-    <article className="after-piece after-lingkod" aria-labelledby="lingkod-hr-title">
+    <article className={`after-piece ${className}`} aria-labelledby={id}>
       <p className="after-status">
         <Spark />
-        {lingkod.status}
+        {project.status}
       </p>
-      <h3 id="lingkod-hr-title">{lingkod.title}</h3>
-      <p>{lingkod.description}</p>
-      <ul className="after-stack" aria-label={lingkod.stackLabel}>
-        {lingkod.stack.map((technology) => (
+      <h3 id={id}>{project.title}</h3>
+      <p>{project.description}</p>
+      <ul className="after-stack" aria-label={project.stackLabel}>
+        {project.stack.map((technology) => (
           <li key={technology}>{technology}</li>
         ))}
       </ul>
+      <p>
+        <a
+          className="after-link"
+          href={project.repository.href}
+          target="_blank"
+          rel="noreferrer"
+          aria-label={project.repository.label}
+        >
+          {project.repository.name} on GitHub
+        </a>
+      </p>
     </article>
   );
 }
 
-// The Featured Personal System, with the Previous Desktop and its Upstream
-// Contribution one click away.
+// The Featured Personal System, with the Previous Desktop one click away.
 function Desktop() {
   return (
     <article className="after-piece after-desktop" aria-labelledby="caelestia-xenrya-title">
@@ -74,11 +93,6 @@ function Desktop() {
         <InternalLink className="after-link" to={dotsHyprlandCaseStudyPath}>
           {desktop.previously}
         </InternalLink>
-        <p className="after-credit">
-          {desktop.credit.map((piece, index) =>
-            index % 2 ? <code key={piece}>{piece}</code> : piece,
-          )}
-        </p>
       </div>
     </article>
   );
@@ -140,7 +154,8 @@ export function AfterHoursSection() {
         </div>
         <div ref={pieces.ref} className={`after-pieces ${pieces.className}`}>
           <svg ref={iron.back} className="after-iron after-iron-back" aria-hidden="true" />
-          <LingkodHr />
+          <OwnProject project={lingkod} id="lingkod-hr-title" className="after-lingkod" />
+          <OwnProject project={campus} id="campus-attendance-title" className="after-campus" />
           <Desktop />
           <ToolsIUse />
           <svg ref={iron.front} className="after-iron after-iron-front" aria-hidden="true" />

@@ -1,0 +1,18 @@
+/* In the open borrows In Progress' panels; only its list of contributions is its own */
+.open-source-item {
+  margin-top: 24px;
+  padding-top: 20px;
+  border-top: 1px solid var(--hair);
+}
+.open-source-item h4 {
+  margin: 0;
+  font: 500 20px/1.3 var(--serif);
+  overflow-wrap: anywhere;
+}
+.open-source-item p {
+  margin: 8px 0 0;
+  color: var(--text-soft);
+}
+.open-source-item .progress-link {
+  margin-top: 12px;
+}
