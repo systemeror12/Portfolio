@@ -3,8 +3,9 @@ import { draw } from "./svg";
 
 // After hours' iron: the projects hang on chains from a wrought-iron rail, each
 // with a crystal charm in front of its corner: a bud for Lingkod HR, still
-// taking shape, and an open lotus for the desktop. A chain set with iron stars
-// sags behind them, and the tools hang from a bar of their own.
+// taking shape, and an open lotus for the desktop. Campus Attendance hangs from
+// Lingkod HR's panel with no charm. A chain set with iron stars sags behind
+// them, and the tools hang from a bar of their own.
 
 const reducedMotion = "(prefers-reduced-motion: reduce)";
 const defs = ironDefs;
@@ -112,6 +113,7 @@ export function drawAfterHoursIron(back: SVGSVGElement, front: SVGSVGElement) {
   const grid = back.parentElement!;
   const section = grid.closest("section")!;
   const lingkod = grid.querySelector<HTMLElement>(".after-lingkod")!;
+  const campus = grid.querySelector<HTMLElement>(".after-campus")!;
   const desktop = grid.querySelector<HTMLElement>(".after-desktop")!;
   const status = lingkod.querySelector(".after-status")!;
   const title = desktop.querySelector("h3")!;
@@ -134,7 +136,7 @@ export function drawAfterHoursIron(back: SVGSVGElement, front: SVGSVGElement) {
   };
   const statusRight = () => text(status).r;
   const layout = () => {
-    const boxes = [lingkod, desktop, toolList, ...toolList.children].map(rel);
+    const boxes = [lingkod, campus, desktop, toolList, ...toolList.children].map(rel);
     const ends = [statusRight(), text(title).r].map(Math.round);
     return JSON.stringify([grid.clientWidth, ends, boxes.map((box) => [box.l, box.t, box.w, box.h].map(Math.round))]);
   };
@@ -145,10 +147,12 @@ export function drawAfterHoursIron(back: SVGSVGElement, front: SVGSVGElement) {
     front.replaceChildren();
     const width = grid.clientWidth;
     const top = 8;
-    const panels = [lingkod, desktop].map(rel);
-    sag(back, width, panels[0], panels[1]);
+    const charmed = [lingkod, desktop].map(rel);
+    const plain = rel(campus);
+    const panels = [...charmed, plain];
+    sag(back, width, charmed[0], charmed[1]);
     rail(front, width, top);
-    panels.forEach((panel, k) => {
+    charmed.forEach((panel, k) => {
       const hook = anchor(panel, panels, top + 5);
       hang(front, panel, hook, 6.5);
       // A crystal charm in front of the panel's corner, swaying a little on its beads.
@@ -164,6 +168,7 @@ export function drawAfterHoursIron(back: SVGSVGElement, front: SVGSVGElement) {
       if (k === 0) bud(charm, x, hook, panel, statusRight(), scale, still);
       else lotus(charm, x, hook, panel, text(title), scale);
     });
+    hang(front, plain, anchor(plain, panels, top + 5), 6.5);
     // The tools hang from a bar of their own, apart from the projects.
     const list = rel(toolList);
     const bar = list.t - 40;
@@ -189,7 +194,7 @@ export function drawAfterHoursIron(back: SVGSVGElement, front: SVGSVGElement) {
     });
   };
   const resize = new ResizeObserver(schedule);
-  for (const element of [grid, lingkod, desktop, toolList]) resize.observe(element);
+  for (const element of [grid, lingkod, campus, desktop, toolList]) resize.observe(element);
   document.fonts.ready.then(schedule);
 
   // The charms sway and the bud glows only while the section is on screen.

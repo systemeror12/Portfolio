@@ -13,7 +13,7 @@ const cases = [
     title: "Payment Provider Module",
     kind: "Integration case study",
     for: "for customers at checkout, who should only ever be charged once",
-    keyIdeas: "Verified Payment Webhook, Idempotent Payment Update, Payment Outcome",
+    keyIdeas: "Payment Webhook, Idempotent Payment Update, Payment Outcome",
     path: "/work/payment-provider",
     pageHeading: "Payment Provider Module",
   },

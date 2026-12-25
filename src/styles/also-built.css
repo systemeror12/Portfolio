@@ -1,0 +1,39 @@
+/* Also built: three smaller panels to a row, in In Progress' frame */
+@media (min-width: 901px) {
+  .also-built-pieces {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    align-items: stretch;
+  }
+}
+.also-built-piece {
+  padding: 28px 28px 30px;
+  background: linear-gradient(180deg, var(--iron), var(--iron-deep));
+  border: 1px solid rgba(155, 135, 148, 0.45);
+  border-top: 0;
+  border-radius: 0 0 6px 6px;
+}
+.also-built-piece h3 {
+  margin: 0;
+  font: 400 26px/1.2 var(--serif);
+}
+.also-built-piece p {
+  margin: 12px 0 0;
+  font-size: 16px;
+  color: var(--text-soft);
+}
+.also-built-piece .also-built-status {
+  margin: 0 0 12px;
+  font-size: 15px;
+  color: var(--mist);
+}
+.also-built-piece h4 {
+  margin: 20px 0 0;
+  padding-top: 16px;
+  border-top: 1px solid var(--hair);
+  font: inherit;
+  font-size: 15px;
+  color: var(--peri);
+}
+.also-built-piece h4 + p {
+  margin-top: 4px;
+}

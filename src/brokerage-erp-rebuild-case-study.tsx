@@ -19,7 +19,7 @@ const brokerageCaseStudy = {
     label: "Contribution",
     title: "Project Maintainer of both systems, in a three-developer team.",
     description:
-      "Jerome is the Project Maintainer of the live Odoo 10 system and the Odoo 18 rebuild, resolving the issues QA raises against both. He builds the rebuild with two other developers and didn't build every module. His merged work falls in four themes.",
+      "Jerome is the Project Maintainer of the live Odoo 10 system and the Odoo 18 rebuild, resolving the issues QA raises against both. Most of the rebuild's merged work is his, but he didn't build every module: two other developers built parts of it, including the first migration scripts. His work falls in four themes.",
   },
   themes: {
     label: "Merged work",
@@ -28,22 +28,22 @@ const brokerageCaseStudy = {
       {
         name: "Fail-Closed Cutover",
         description:
-          "Extract, transform, load, and verify, with a verifier that requires zero differences and a cutover mode that stops when a check can't run. Accounting is finalized with document numbering kept continuous, attachments and chatter carry over, and full-volume loads don't exhaust memory.",
+          "Extract, transform, load, and verify. Every record is accounted for, and a skip nobody approved stops the cutover. So does any difference, or a check that can't run. Old entries that can't be posted are set aside for Finance, not forced through. Document numbering stays continuous, and attachments and chatter carry over.",
       },
       {
-        name: "Report Parity",
+        name: "Shared Report Design",
         description:
-          "The books of accounts, General Ledger, Trial Balance, aged balances, Financial Report, vouchers, and receipts print in the Odoo 10 formats. A view-parity checker compares reports by content, not layout.",
+          "The books of accounts, General Ledger, Trial Balance, aged balances, and financial statements share one layout, and their PDF and Excel versions read the same data. Invoices and vouchers still follow the Odoo 10 prints.",
       },
       {
-        name: "Accounting correctness from QA",
+        name: "Accounting correctness",
         description:
-          "BIR 2307, creditable withholding and VAT on payments, USD withholding at the invoice's rate, write-offs across currencies, company boundaries, retry-safe payment wizards, and deal pricing.",
+          "Withholding counted once, VAT on a payment at each invoice's own rate, the full BIR Form 2307, write-offs across currencies, company boundaries, and payments that post once even when submitted twice. Monthly exchange rates fill themselves in, and accounting is told when one is missing.",
       },
       {
         name: "Delivery environment",
         description:
-          "Playwright end-to-end tests, golden parity tests, calculations tested without Odoo, and a per-worktree Odoo setup that lets several agent worktrees share one database safely.",
+          "Playwright end-to-end tests, a QA workbook that runs as browser tests, and a per-worktree Odoo setup with its own test database.",
       },
     ],
   },
@@ -51,13 +51,13 @@ const brokerageCaseStudy = {
     label: "On the live Odoo 10 system",
     title: "Keep the old system correct until cutover.",
     description:
-      "Bill-wise AR aging and reconciliation fixes, restored invoice prints, a Trial Balance Excel export, and CI.",
+      "Withholding tax that follows the ledger through cancellations and corrections, fixes to bill-wise aging and Amount Due, restored invoice prints, and a Trial Balance Excel export.",
   },
   standing: {
     label: "Where it stands",
     title: "Rehearsed, not yet live.",
     description:
-      "A cutover rehearsal on a sample of deals reconciled to zero differences against Odoo 10. The Odoo 18 system is not yet live.",
+      "A full-volume rehearsal passed every reconciliation check against Odoo 10, with known exceptions listed and set aside for Finance. The Odoo 18 system is on a test site and not yet live.",
   },
   technologies: ["Odoo 18", "Odoo 10", "Python", "PostgreSQL", "Playwright"],
 };

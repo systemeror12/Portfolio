@@ -49,7 +49,7 @@ test("the Public Sector HRIS case in the Work section carries its standing and k
   });
   await expect(card).toBeVisible();
   await expect(
-    card.getByText(/largest contributor on a five-person team/i),
+    card.getByText(/most of the attendance, overtime, and biometric import code on a five-developer project/i),
   ).toBeVisible();
   const keyIdeas = card.getByText(/^Key ideas:/);
   for (const idea of [
@@ -107,12 +107,12 @@ test("the Public Sector HRIS Case Study presents its complete evidence narrative
   ).toBeVisible();
   await expect(
     page.getByRole("heading", {
-      name: /attendance engine and self-service hr workflows in a five-person delivery/i,
+      name: /attendance engine and self-service hr workflows on a five-developer project/i,
     }),
   ).toBeVisible();
   await expect(
     page.getByRole("heading", {
-      name: /one evaluation path, one workflow lifecycle, one honest dashboard/i,
+      name: /one punch record, one workflow lifecycle, rules on the server/i,
     }),
   ).toBeVisible();
   await expect(
@@ -133,11 +133,8 @@ test("the Public Sector HRIS Case Study presents its complete evidence narrative
     page.locator(".decisions").getByText(/Unified ISO Workflow/),
   ).toBeVisible();
   await expect(
-    page.locator(".decisions").getByText(/My Dashboard/),
-  ).toBeVisible();
-  await expect(
     page.getByText(
-      /largest contributor on a five-person delivery team over roughly three months/i,
+      /wrote most of the attendance, overtime, and biometric import code on a five-developer project/i,
     ),
   ).toBeVisible();
   await expect(
@@ -158,4 +155,9 @@ test("the Public Sector HRIS Case Study contains no excluded claims", async ({
   expect(pageText).not.toMatch(/gitlab|merge request/i);
   expect(pageText).not.toMatch(/\bcwd\b/i);
   expect(pageText).not.toMatch(/production-ready/i);
+  // Removed from the system, so the page can't claim them.
+  expect(pageText).not.toMatch(/personnel action|voidable|voiding/i);
+  expect(pageText).not.toMatch(/delivered/i);
+  expect(pageText).toMatch(/live at the Government Water District/i);
+  expect(pageText).not.toMatch(/still testing/i);
 });

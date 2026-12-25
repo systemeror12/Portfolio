@@ -13,7 +13,7 @@ function Spark() {
   );
 }
 
-// Neither system is live, so each piece states what I own and the line it
+// No system here is live, so each piece states what I own and the line it
 // holds in place of a result. A piece with its own page links to it, as the
 // Work section's cases do.
 function Piece({ piece }: { piece: InProgressPiece }) {

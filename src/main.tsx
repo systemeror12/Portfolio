@@ -6,6 +6,8 @@ import "./styles/homepage.css";
 import "./styles/hero.css";
 import "./styles/work.css";
 import "./styles/in-progress.css";
+import "./styles/also-built.css";
+import "./styles/open-source.css";
 import "./styles/after-hours.css";
 import "./styles/method.css";
 import "./styles/contact.css";
@@ -26,7 +28,9 @@ import {
 import { Header } from "./site-header";
 import { Hero } from "./hero";
 import { WorkSection } from "./work-section";
+import { AlsoBuiltSection } from "./also-built-section";
 import { InProgressSection } from "./in-progress-section";
+import { OpenSourceSection } from "./open-source-section";
 import { AfterHoursSection } from "./after-hours-section";
 import { MethodSection } from "./method-section";
 import { ContactSection, SiteFooter } from "./contact-section";
@@ -46,7 +50,9 @@ function Home() {
       <main id="main" tabIndex={-1}>
         <Hero />
         <WorkSection />
+        <AlsoBuiltSection />
         <InProgressSection />
+        <OpenSourceSection />
         <AfterHoursSection />
         <MethodSection />
         <ContactSection />

@@ -21,7 +21,7 @@ const cases = [
     kind: "Integration case study",
     for: "for customers at checkout, who should only ever be charged once",
     served: "customers at checkout",
-    records: ["checkout", "webhook", "signature", "one charge"],
+    records: ["checkout", "webhook", "reference", "one charge"],
   },
   {
     path: "/work/ai-odoo-rnd",
